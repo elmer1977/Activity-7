@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Click Counter</title>
+    <style>
+        #image-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 50px;
+        }
+        #clickable-image {
+            width: 300px;
+            height: auto;
+            cursor: crosshair;
+        }
+        #counter {
+            margin-top: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div id="image-container">
+        <img id="clickable-image" src="user.jfif" alt="Click Me">
+        <div id="counter">Clicks: 0</div>
+    </div>
+    
+    <script>
+        let counter = 0;
+        const image = document.getElementById("clickable-image");
+        const counterDisplay = document.getElementById("counter");
+
+        image.addEventListener("click", () => {
+            if (image.style.cursor === "wait") {
+                counter = 1;
+                image.style.cursor = "crosshair";
+            } else {
+                counter++;
+                if (counter === 5) {
+                    image.style.cursor = "wait";
+                }
+            }
+            counterDisplay.textContent = `Clicks: ${counter}`;
+        });
+    </script>
+</body>
+</html>
